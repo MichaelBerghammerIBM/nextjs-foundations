@@ -1,11 +1,7 @@
 // TODO: Convert to next/image (Section 3 Lesson 4)
 
-const images = [
-  { src: "https://picsum.photos/800/600?random=1", alt: "Mountain landscape" },
-  { src: "https://picsum.photos/800/600?random=2", alt: "Ocean sunset" },
-  { src: "https://picsum.photos/800/600?random=3", alt: "Forest path" },
-  { src: "https://picsum.photos/800/600?random=4", alt: "City skyline" },
-];
+import Link from "next/link";
+import { photos } from "./_lib/photos";
 
 export default function GalleryPage() {
   return (
@@ -13,16 +9,21 @@ export default function GalleryPage() {
       <h1 className="mb-8 font-bold text-3xl">Photo Gallery</h1>
 
       <div className="grid grid-cols-2 gap-4">
-        {images.map((image) => (
-          <div key={image.src} className="relative aspect-[4/3]">
+        {photos.map((photo) => (
+          <Link
+            key={photo.id}
+            href={`/gallery/photo/${photo.id}`}
+            scroll={false}
+            className="relative block aspect-[4/3] overflow-hidden rounded-lg transition-opacity hover:opacity-90"
+          >
             {/* TODO: Replace with next/image for optimization */}
             {/* biome-ignore lint/performance/noImgElement: intentional optimization exercise */}
             <img
-              src={image.src}
-              alt={image.alt}
-              className="h-full w-full rounded-lg object-cover"
+              src={photo.src}
+              alt={photo.alt}
+              className="h-full w-full object-cover"
             />
-          </div>
+          </Link>
         ))}
       </div>
 
