@@ -11,7 +11,7 @@ export function ClientEnvDisplay() {
     <div className="rounded border p-4">
       <h3 className="font-bold">Client Component</h3>
       <p>Public: {process.env.NEXT_PUBLIC_APP_NAME}</p>
-      <p>Server-only: {process.env.INTERNAL_CONFIG || "undefined"}</p>
+      <p>Server-only: unavailable in the browser</p>
       <button
         type="button"
         onClick={handleClick}
