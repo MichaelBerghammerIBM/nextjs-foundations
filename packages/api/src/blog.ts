@@ -62,6 +62,8 @@ let cachedPosts: BlogPost[] | null = null
 
 const getAllPosts = (): BlogPost[] => {
   if (!cachedPosts) {
+    // Fixed seed so every process (build workers, server instances) generates the same posts.
+    faker.seed(42)
     cachedPosts = Array.from({ length: 50 }, () => generateBlogPost())
   }
   return cachedPosts
