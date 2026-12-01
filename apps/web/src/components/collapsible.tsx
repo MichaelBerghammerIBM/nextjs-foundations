@@ -1,9 +1,15 @@
-"use client"
+"use client";
 
-import { useState, type ReactNode } from "react"
+import { type ReactNode, useState } from "react";
 
-export function Collapsible({ title, children }: { title: string; children: ReactNode }) {
-  const [isOpen, setIsOpen] = useState(true)
+export function Collapsible({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  const [isOpen, setIsOpen] = useState(true);
 
   return (
     <div className="rounded border">
@@ -17,5 +23,5 @@ export function Collapsible({ title, children }: { title: string; children: Reac
       </button>
       {isOpen && <div className="border-t p-4">{children}</div>}
     </div>
-  )
+  );
 }

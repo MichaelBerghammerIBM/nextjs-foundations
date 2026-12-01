@@ -1,25 +1,37 @@
-import type { Metadata } from "next"
+import type { Metadata } from "next";
 
-import "./globals.css"
+import { ThemeScript } from "@/components/theme-script";
+import { ThemeToggle } from "@/components/theme-toggle";
+
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
     template: "%s | Next.js Foundations",
     default: "Next.js Foundations",
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en">
+    // ThemeScript sets data-theme on <html> before hydration, so its attributes
+    // intentionally differ from the server HTML.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
       <body className="container mx-auto px-4 py-8">
         {children}
+        {/* Server layout composes a single client island; everything else stays server-rendered. */}
+        <div className="fixed right-4 bottom-4 z-30">
+          <ThemeToggle />
+        </div>
         {/* TODO: Replace this hand-rolled integration in Section 4 Lesson 3. */}
         {gaId ? (
           <>
@@ -41,5 +53,5 @@ export default function RootLayout({
         ) : null}
       </body>
     </html>
-  )
+  );
 }

@@ -1,11 +1,11 @@
-"use client"
+'use client';
 
-import { useState } from "react"
+import { useState } from 'react';
 
 export function ClientEnvDisplay() {
-  const [clicks, setClicks] = useState(0)
+  const [clicks, setClicks] = useState(0);
 
-  const handleClick = () => setClicks(clicks + 1)
+  const handleClick = () => setClicks(clicks + 1);
 
   return (
     <div className="rounded border p-4">
@@ -20,5 +20,5 @@ export function ClientEnvDisplay() {
         Clicked {clicks} times
       </button>
     </div>
-  )
+  );
 }
