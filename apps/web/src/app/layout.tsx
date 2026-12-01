@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next"
 
-import "./globals.css";
+import "./globals.css"
 
 export const metadata: Metadata = {
-  title: process.env.NEXT_PUBLIC_APP_NAME || "Vercel Academy Foundation - Web",
-  description: "VAF Web",
-};
+  title: {
+    template: "%s | Next.js Foundations",
+    default: "Next.js Foundations",
+  },
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = process.env.NEXT_PUBLIC_GA_ID
 
   return (
     <html lang="en">
@@ -39,5 +41,5 @@ export default function RootLayout({
         ) : null}
       </body>
     </html>
-  );
+  )
 }
